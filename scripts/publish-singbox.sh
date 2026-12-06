@@ -25,7 +25,10 @@ git -C singbox-source checkout --detach "$SOURCE_SHA"
 test "$(git -C singbox-source rev-parse HEAD)" = "$SOURCE_SHA"
 # Retain the upstream build workflow, notices and license with the corresponding source.
 git -C singbox-source archive --format=tar.gz --prefix="sing-box-$VERSION-source/" HEAD > "singbox-assets/sing-box-$VERSION-source.tar.gz"
-cp singbox-source/LICENSE singbox-assets/SINGBOX-LICENSE
+git clone https://github.com/SagerNet/sing-box.git singbox-engine-source
+git -C singbox-engine-source checkout --detach 36c518d82febfc36a2ce65ab5557ab14948e9afa
+git -C singbox-engine-source archive --format=tar.gz --prefix="sing-box-engine-$VERSION/" HEAD > "singbox-assets/sing-box-$VERSION-engine-source.tar.gz"
+cp singbox-engine-source/LICENSE singbox-assets/SINGBOX-LICENSE
 printf 'Unmodified sing-box %s release binaries mirrored from https://github.com/%s/releases/tag/v%s\nSource commit: %s\nOriginal SHA-256 values are pinned in scripts/publish-singbox.sh.\n' "$VERSION" "$UPSTREAM" "$VERSION" "$SOURCE_SHA" > singbox-assets/PROVENANCE.txt
 (cd singbox-assets && sha256sum sing-box-* SINGBOX-LICENSE PROVENANCE.txt > SHA256SUMS)
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
