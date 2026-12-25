@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-VERSION=v1.4.0
-SOURCE_SHA=30dd297a3e0aca8e3d0700ee4c636bd58bab70e1
+VERSION=v1.5.3
+SOURCE_SHA=40f19dcb73bdefc2d4d495b6156034810af24f63
 REPO=Joan-bbs/mcui-downloads
 if gh release view "$VERSION" --repo "$REPO" --json isDraft --jq '.isDraft' 2>/dev/null | grep -qx false; then
   echo "Release already published: $VERSION"
@@ -29,7 +29,7 @@ test "$(./agent-assets/mcui-agent-linux-amd64 -version)" = "$VERSION"
 cat > agent-source/BUILD-AGENT.txt <<EOF2
 Source: https://github.com/hurried9326/mcui
 Commit: $SOURCE_SHA
-Go: 1.26.11
+Go: 1.26.12
 Module/import path changed to github.com/Joan-bbs/mcui and formatted with gofmt.
 Build:
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w -X github.com/Joan-bbs/mcui/internal/agent/tunnel.AgentVersion=$VERSION" -o mcui-agent-linux-amd64 ./cmd/agent
