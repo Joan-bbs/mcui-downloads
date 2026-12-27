@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-VERSION=v1.5.4
-SOURCE_SHA=f7e6d615e6b111f6b4f83d0ac609e66898a4d2ef
+VERSION=v1.5.6
+SOURCE_SHA=5aafa0cbe20ee41cf86eb1c8d651adaa676330ab
 REPO=Joan-bbs/mcui-downloads
 if gh release view "$VERSION" --repo "$REPO" --json isDraft --jq '.isDraft' 2>/dev/null | grep -qx false; then
   echo "Release already published: $VERSION"
